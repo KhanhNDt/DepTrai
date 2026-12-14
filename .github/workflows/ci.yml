@@ -1,29 +1,30 @@
+
 name: Java CI with Maven
 
-# Tu dong chay moi khi push code hoac tao pull request len nhanh main
+# Tu dong chay khi push code hoac tao pull request len main/master
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-      # Buoc 1: Tai code tu Github ve may chu CI
+      # Buoc 1: Tai code tu GitHub
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Buoc 2: Cai dat JDK 17
-      - name: Set up JDK 17
+      # Buoc 2: Cai dat JDK 21
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
           cache: 'maven'
 
-      # Buoc 3: Build va chay toan bo Unit Test
+      # Buoc 3: Build va chay Unit Test
       - name: Build and Test with Maven
         run: mvn -B clean test
